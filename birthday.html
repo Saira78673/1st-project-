@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Sadia!</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .from-saira-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 0.5rem;
+      gap: 0.2rem;
+    }
+    .from-saira-label {
+      font-family: var(--font-body);
+      font-size: clamp(0.75rem, 1.5vw, 1rem);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+    }
+    .from-saira-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 10vw, 6.5rem);
+      font-style: italic;
+      font-weight: 300;
+      background: linear-gradient(135deg, #e8a4b4 0%, #c9a96e 40%, #e8a4b4 70%, #f0ece6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 18px rgba(200, 120, 138, 0.55));
+      line-height: 1.1;
+      animation: saira-glow 3s ease-in-out infinite alternate;
+    }
+    .from-saira-petals {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      letter-spacing: 0.5em;
+      margin-top: 0.2rem;
+    }
+    @keyframes saira-glow {
+      from { filter: drop-shadow(0 0 12px rgba(200, 120, 138, 0.4)); }
+      to   { filter: drop-shadow(0 0 28px rgba(201, 169, 110, 0.75)); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- SURPRISE MODAL -->
+  <div id="surprise-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-modal-close">✕</button>
+      <p class="modal-eyebrow">a little surprise for you, Sadia</p>
+      <h3 class="modal-title">You Are Someone<br><em>Truly Special</em></h3>
+      <p class="modal-body">The world is genuinely better because you exist in it. Today is just one day, but you are celebrated every single day by people who love you deeply. May Allah bless every step of your journey. 🤲</p>
+      <button id="btn-modal-celebrate">Thank you ♡</button>
+    </div>
+  </div>
+
+  <!-- WISH MODAL -->
+  <div id="wish-modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="btn-wish-close">✕</button>
+      <p class="modal-eyebrow">send your wish for Sadia</p>
+      <h3 class="modal-title">Make a <em>Wish</em></h3>
+      <textarea id="wish-input" placeholder="Write your wish for her..."></textarea>
+      <button id="btn-send-wish">Send Wish ♡</button>
+      <div id="wish-sent" class="wish-sent" style="display:none">
+        <p>Your wish has been sent into the universe ✦</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FALLING PETALS -->
+  <div class="petals-container" aria-hidden="true">
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+    <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  </div>
+
+  <header>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="#message">Message</a></li>
+        <li><a href="#funny">Roasts</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-inner">
+      <p class="header-eyebrow">A celebration for someone extraordinary</p>
+      <h1>Happy Birthday<br><em>Sadia</em></h1>
+      <div class="from-saira-wrap">
+        <span class="from-saira-label">with love, from</span>
+        <span class="from-saira-name">Saira</span>
+        <span class="from-saira-petals">🌸✨🌸</span>
+      </div>
+      <p class="header-sub">20 years of being wonderfully, brilliantly, sleepily you</p>
+      <div class="header-buttons">
+        <button id="btn-celebrate">Celebrate ✦</button>
+        <button id="btn-surprise">Open Surprise</button>
+      </div>
+    </div>
+
+    <div class="header-ornament" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-line" aria-hidden="true"></div>
+      <h2>Today is<br><em>Your Day</em></h2>
+      <p>Another year more radiant, more brilliant, more beautifully Sadia.</p>
+      <button id="btn-wish">Send a Wish</button>
+    </section>
+
+    <!-- AGE -->
+    <section class="age-section">
+      <div class="age-display">
+        <span class="age-number">20</span>
+        <div class="age-text">
+          <p class="age-label">years of being</p>
+          <p class="age-name">absolutely wonderful</p>
+        </div>
+      </div>
+      <p>Twenty years of grace, intelligence, warmth — and the world's most dedicated napping schedule. This is only the beginning, Sadia.</p>
+    </section>
+
+    <!-- MESSAGE -->
+    <section id="message" class="message">
+      <div class="message-layout">
+        <div class="message-deco" aria-hidden="true">
+          <div class="deco-line"></div>
+          <div class="deco-dot"></div>
+          <div class="deco-line"></div>
+        </div>
+        <div class="message-content">
+          <h2>A Letter For <em>Sadia</em></h2>
+          <p>
+            On this beautiful day, I want you to know how deeply you are appreciated, Sadia.
+            Your intelligence shines in everything you do — the way you understand things so
+            quickly, the way you carry yourself with such effortless grace. You are rare.
+          </p>
+          <p id="message-extra" class="message-extra" style="display:none">
+            May this year bring you everything your heart deserves. New chapters, new
+            adventures, and moments so beautiful they take your breath away.
+            You are one of a kind — the world is so much better with you in it.
+            Every single thing you do matters. Every laugh, every kindness, every dream.
+            Keep going. Keep being you, Sadia. You are so deeply loved.
+          </p>
+          <blockquote>
+            "She is clothed in strength and dignity, and she laughs without fear of the future."
+            <cite>— Proverbs 31:25</cite>
+          </blockquote>
+          <div class="message-buttons">
+            <button id="btn-read-more">Read More</button>
+            <button id="btn-share">Share This</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- FUNNY / ROASTS -->
+    <section id="funny" class="funny-section">
+      <h2>A Loving <em>Roast</em></h2>
+      <p class="section-sub">Because we love Sadia — and this is proof</p>
+
+      <div class="roast-grid">
+
+        <div class="roast-card">
+          <span class="roast-num">01</span>
+          <p>Sadia's online class routine: join the meeting, turn camera off, mute mic, and continue the nap she never finished. 😴💻</p>
+        </div>
+
+        <div class="roast-card roast-highlight">
+          <span class="roast-num">02</span>
+          <p>The professor is teaching, the slides are running, and Sadia? Sadia is in her 4th REM cycle. Living the dream. Literally. 💤</p>
+        </div>
+
+        <div class="roast-card">
+          <span class="roast-num">03</span>
+          <p>Online classes gave everyone freedom. Sadia used that freedom to sleep 3 hours extra and call it "self care." 👏</p>
+        </div>
+
+        <div class="roast-card">
+          <span class="roast-num">04</span>
+          <p>Sadia attends every online class… her laptop does. She is busy doing important research on her pillow. 🛏️</p>
+        </div>
+
+        <div class="roast-card roast-highlight">
+          <span class="roast-num">05</span>
+          <p>We went from college to online classes and honestly nothing changed for Sadia. She was sleeping in college too. 🔥</p>
+        </div>
+
+        <div class="roast-card">
+          <span class="roast-num">06</span>
+          <p>Happy Birthday to the most dedicated napper in the class — and somehow still the most intelligent person in the room. 👑</p>
+        </div>
+
+      </div>
+
+      <div class="roast-footer">
+        <p>We roast the ones we love most. Happy Birthday, Sadia. 🎂</p>
+      </div>
+    </section>
+
+
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery">
+      <h2>Photo Gallery</h2>
+      <div class="gallery-controls">
+        <button id="btn-prev">← Prev</button>
+        <button id="btn-next">Next →</button>
+        <button id="btn-slideshow">Slideshow</button>
+        <button id="btn-upload">Upload Photo</button>
+        <input type="file" id="upload-input" accept="image/*" style="display:none">
+      </div>
+      <div class="photo-grid" id="photo-grid">
+        <figure class="photo-large">
+          <img src="photo1.jpg" alt="Smile it's your birthday">
+          <figcaption>Smile, it's your birthday!</figcaption>
+          <button class="btn-zoom" data-img="photo1.jpg">View</button>
+        </figure>
+        <figure>
+          <img src="photo2.jpg" alt="Roses are red">
+          <figcaption>Roses are red, happy birthday!</figcaption>
+          <button class="btn-zoom" data-img="photo2.jpg">View</button>
+        </figure>
+        <figure>
+          <img src="photo3.jpg" alt="Smile while you still have teeth">
+          <figcaption>Smile while you still have teeth</figcaption>
+          <button class="btn-zoom" data-img="photo3.jpg">View</button>
+        </figure>
+        <figure class="photo-wide">
+          <img src="photo4.jpg" alt="Smile it's your birthday monkey">
+          <figcaption>Smile, Sadia — it's your day!</figcaption>
+          <button class="btn-zoom" data-img="photo4.jpg">View</button>
+        </figure>
+        <figure>
+          <img src="photo5.jpg" alt="Happy Birthday Sadia cake">
+          <figcaption>Happy Birthday Sadia</figcaption>
+          <button class="btn-zoom" data-img="photo5.jpg">View</button>
+        </figure>
+        <figure>
+          <img src="photo6.jpg" alt="Happy Birthday Sadia tin">
+          <figcaption>A little gift for Sadia</figcaption>
+          <button class="btn-zoom" data-img="photo6.jpg">View</button>
+        </figure>
+      </div>
+      <div id="lightbox" class="lightbox">
+        <button id="btn-close-lightbox">✕</button>
+        <img id="lightbox-img" src="" alt="Zoomed photo">
+        <p id="lightbox-caption"></p>
+      </div>
+    </section>
+
+    <!-- PLAYLIST -->
+
+
+    <!-- SIGN -->
+    <section class="sign">
+      <div class="sign-inner">
+        <p class="sign-pre">with all the love in the world</p>
+        <h2>For You,<br><em>Sadia</em></h2>
+        <p class="signature">Saira</p>
+        <div class="sign-buttons">
+          <button id="btn-print">Print This Page</button>
+          <button id="btn-share-page">Share</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="footer-made">made with love, just for Sadia</p>
+    <p class="footer-wish">Happy Birthday — have the most beautiful day. 🌸</p>
+    <button id="btn-back-top">Back to Top ↑</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
